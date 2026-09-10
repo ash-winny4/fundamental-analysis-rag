@@ -1,4 +1,4 @@
-
+from ingest import extract_from_pdf
 import nltk 
 nltk.download('punkt')
 nltk.download('punkt_tab')
@@ -21,7 +21,7 @@ def structure_aware_chunking_time(text,chunk_size):
     sentences = sent_tokenize(text)
     chunk = [] #lst instead of string to do overlap next maybe idk
     for sentence in sentences:
-        if len(chunk) + len(sentence) <= chunk_size:
+        if current_length + len(sentence) <= chunk_size:
             chunk.append(sentence)
             current_length += len(sentence)
         else:
@@ -31,16 +31,11 @@ def structure_aware_chunking_time(text,chunk_size):
 
     if chunk:
         chunks.append(chunk)
+    #chunks is a 2d list ok!!!!!!
+    result = [] #list of dictionaries 
+    for i,sentence in enumerate(chunks):
+        result.append({"text": " ".join(sentence),
+                       "chunkindex": i})
 
-    return chunks
+    return result
 
-text = '''Questions to actually sit with while you implement this (this is the learning, not the loop above):
-Chars or tokens? Tokens are more meaningful for LLM context limits, but chars are simpler to start with — you can switch later.
-What happens at the very last chunk, when there's less text left than chunk_size? Does your loop handle that without crashing or producing a tiny useless fragment?
-Should overlap be measured before or after you've already made the previous cut? (This is where off-by-one bugs live — worth debugging yourself.'''
-#sentences = sent_tokenize(text)
-#x = chunking_time(text, 100, 50)
-x = structure_aware_chunking_time(text, 100)
-for i in x:
-    print(i)
-    print("------")
