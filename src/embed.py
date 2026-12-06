@@ -12,7 +12,7 @@ def embed_chunks(chunks: list[dict]) -> list[dict]:
     """Take chunk dicts (with a 'text' key), attach a 'vector' key to each."""
     texts = [c["text"] for c in chunks]
     vectors = list(model.embed(texts))
-    for chunk, vector in zip(chunks, vectors): #enumerate in both lists a t the same time
+    for chunk, vector in zip(chunks, vectors): #enumerate in both lists a5t the same time
         chunk["vector"] = vector
     return chunks
 
