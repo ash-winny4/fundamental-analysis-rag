@@ -4,12 +4,22 @@ from qdrant_client.models import VectorParams, Distance, PointStruct
 from embed import embed_query, embed_chunks
 
 client = QdrantClient(path="./qdrant_data")
+#if not client.collection_exists(collection_name="fund_chunks"):
+#     client.create_collection(
+#         collection_name="fund_chunks",
+#         vectors_config=VectorParams(size=384, distance=Distance.COSINE),
+#     )
 # client.create_collection(
 #     collection_name="fund_chunks",
 #     vectors_config=VectorParams(size=384, distance=Distance.COSINE),
 # )
 
 def upsert_chunks(chunks):
+    if not collection_is_there():
+        client.create_collection(
+            collection_name="fund_chunks",
+            vectors_config=VectorParams(size=384, distance=Distance.COSINE),
+        )
     points = []
     for i,chunk in enumerate(chunks):
         points.append(
@@ -29,18 +39,11 @@ def search(client, query_vector, k=3):
         limit=k
     )
     return results.points 
-test_chunks = [
-    {"text": "Revenue grew 12% in FY2024.", "source": "test", "chunk_index": 0},
-    {"text": "Sales increased by twelve percent this year.", "source": "test", "chunk_index": 1},
-    {"text": "The company's gross profit margin improved.", "source": "test", "chunk_index": 2},
-    {"text": "The cat sat on the windowsill.", "source": "test", "chunk_index": 3},
-]
-chun = embed_chunks(test_chunks)
-upsert_chunks(chun)
-query = "What was the revenue growth?"
-query_vector = embed_query(query)
-search_results = search(client, query_vector, k=3)
-for result in search_results:
-    print(f"Score: {result.score:.4f}, Text: {result.payload['text']}\n")
+
+def collection_is_there():
+    return client.collection_exists(collection_name="fund_chunks")
+    
+
+
 
 

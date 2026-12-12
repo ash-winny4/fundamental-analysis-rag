@@ -36,13 +36,13 @@ def topk(query_vector, chunks: list[dict], k: int = 3) -> list[dict]:
     return results
 
 
-if __name__ == "__main__":
-    test_chunks = [
-        {"text": "Revenue grew 12% in FY2024."},
-        {"text": "Sales increased by twelve percent this year."},
-        {"text": "The company's gross profit margin improved."},
-        {"text": "The cat sat on the windowsill."},
-    ]
-    test_chunks = embed_chunks(test_chunks)
-    q_vector = embed_query("What was the revenue growth?")
-    print(topk(q_vector, test_chunks, k=3))
+#if __name__ == "__main__":
+#     test_chunks = [
+#         {"text": "Revenue grew 12% in FY2024."},
+#         {"text": "Sales increased by twelve percent this year."},
+#         {"text": "The company's gross profit margin improved."},
+#         {"text": "The cat sat on the windowsill."},
+#     ]
+#     test_chunks = embed_chunks(test_chunks)
+#     q_vector = embed_query("What was the revenue growth?")
+#     print(topk(q_vector, test_chunks, k=3))
